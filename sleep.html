@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD NIGHT - PANIC</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+
+<body class="panic-page sleep-page">
+    <div class="grid-container">
+        <!-- Minimal Header Section for Positioning -->
+        <div class="header-section" style="height: 15vw;">
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="main-content-section">
+            <h1 class="headline panic-headline">BREATH IN</h1>
+            <div class="panic-numbers-row">
+                <h1 class="headline panic-headline panic-num" data-num="1">1</h1>
+                <h1 class="headline panic-headline panic-num" data-num="2">2</h1>
+                <h1 class="headline panic-headline panic-num" data-num="3">3</h1>
+                <h1 class="headline panic-headline panic-num" data-num="4">4</h1>
+                <h1 class="headline panic-headline panic-num hidden-phase-num" data-num="5">5</h1>
+                <h1 class="headline panic-headline panic-num hidden-phase-num" data-num="6">6</h1>
+                <h1 class="headline panic-headline panic-num hidden-phase-num" data-num="7">7</h1>
+                <h1 class="headline panic-headline panic-num hidden-phase-num" data-num="8">8</h1>
+            </div>
+
+            <!-- YES/NO Options -->
+            <div class="panic-options-row">
+                <h1 class="headline panic-headline panic-btn hidden-phase-num" data-btn="yes">yes</h1>
+                <h1 class="headline panic-headline panic-btn hidden-phase-num" data-btn="no">no</h1>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Minimum Filters required by script.js -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <filter id="svgThreshold-good">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-good" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-night">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-night" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-components">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-components" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-rest">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-rest" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Panic Individual Filters -->
+        <filter id="svgThreshold-panic-1">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-1" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-1" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-1" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-1" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-2">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-2" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-2" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-2" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-2" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-3">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-3" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-3" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-3" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-3" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-4">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-4" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-4" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-4" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-4" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-5">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-5" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-5" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-5" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-5" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-6">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-6" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-6" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-6" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-6" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-7">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-7" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-7" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-7" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-7" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-8">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-8" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-8" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-8" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-8" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-yes">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-yes" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-yes" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-yes" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-yes" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-panic-no">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-panic-no" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-panic-no" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-panic-no" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-panic-no" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+    </svg>
+
+
+    <video id="inkbleed-video" class="panic-video-overlay" muted playsinline preload="auto">
+        <source src="דימויים/INKBLEED.mp4" type="video/mp4">
+    </video>
+
+    <script src="script.js?v=panic-minimal"></script>
+    <div class="index-overlay"></div>
+    <div class="index-overlay-lighten"></div>
+</body>
+
+</html>

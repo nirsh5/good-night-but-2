@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD NIGHT</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body class="index-page">
+    <div class="grid-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1 class="headline justify-block"><span>GOOD</span> <span>NIGHT</span></h1>
+            <!-- SVG for "I'm tired" to support rounded stroke -->
+            <a href="count.html" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <svg class="floating-component" width="200" height="40" style="overflow: visible;">
+                    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">I'm tired</text>
+                    <!-- Underline: "I'm tired" ~ 95px. Center 100. Start ~52, end ~148 -->
+                    <line x1="52" x2="148" y1="38" y2="38" class="hover-underline" />
+                </svg>
+            </a>
+        </div>
+
+        <!-- Components Row -->
+        <div class="small-text-row">
+            <div class="col-1">
+                <svg width="300" height="40" style="overflow: visible;">
+                    <text id="time-wasted-text" x="0" y="50%" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">time wasted :
+                        00:00:00</text>
+                    <!-- No underline for this one -->
+                </svg>
+            </div>
+            <div class="col-2">
+                <svg width="200" height="40" style="overflow: visible;">
+                    <text x="0" y="50%" dominant-baseline="middle" class="svg-text inkbleed-component">thoughts
+                        [+]</text>
+                    <!-- "thoughts [+]" ~ 125px -->
+                    <line x1="0" x2="125" y1="38" y2="38" class="hover-underline" />
+                </svg>
+            </div>
+            <div class="col-3" id="chatter-container">
+                <svg width="200" height="40" style="overflow: visible; cursor: pointer;">
+                    <text id="chatter-text" x="0" y="50%" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">chatter [+]</text>
+                    <!-- "chatter [+]" ~ 110px -->
+                    <line x1="0" x2="110" y1="38" y2="38" class="hover-underline" />
+                </svg>
+                <div class="chatter-content">
+                    <p>A Chatter, or an intrusive thought, is an unwelcome, involuntary thought, image, or unpleasant
+                        idea that may become an obsession, is upsetting or distressing, and can feel difficult to manage
+                        or eliminate.</p>
+                    <p>Many people experience the type of negative and uncomfortable thoughts , but most can easily
+                        dismiss them.</p>
+                    <p>Virtually every subject says they had these thoughts from time to time, including thoughts of
+                        sexual violence, punishment, painful sexual practices, blasphemous or obscene images, thoughts
+                        of harming someone close , violence against animals or towards children, and impulsive or
+                        abusive outbursts or utterances. Such thoughts are universal among humans, and have "always been
+                        a part of the human condition."</p>
+                    <p>I myself, haven’t found a way to control them when I go to sleep.</p>
+                </div>
+            </div>
+            <div class="col-4 text-right">
+                <a href="#" class="next-link" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <svg width="100" height="40" style="overflow: visible;">
+                        <text x="0" y="50%" dominant-baseline="middle" class="svg-text inkbleed-component">next ></text>
+                        <!-- "next >" ~ 65px -->
+                        <line x1="0" x2="65" y1="38" y2="38" class="hover-underline" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Section (Headlines) -->
+        <div class="main-content-section">
+            <h1 class="headline">BUT U R GETTING</h1>
+            <h1 class="headline">FATTER & FATTER</h1>
+            <h1 class="headline">EVERY DAY</h1>
+        </div>
+
+        <!-- Image Section -->
+        <div class="mom-image-section index-main-image-section">
+            <img src="דימויים/fat_1.png" alt="Fat Main Image">
+        </div>
+
+        <!-- Article Content -->
+        <div class="article-section" data-page="fat">
+            <!-- Side Sport Videos Columns (Populated via JS) -->
+            <div class="side-sport-column left"></div>
+            <div class="side-sport-column right"></div>
+
+            <div class="article-text">
+                <p>I think this is the fattest I have ever been in my life. however, I do have this thing of being
+                    skinnier then I think.</p>
+                <p class="italic-voice">really? you call that skinny?</p>
+                <p>no, no. I know I’m not skinny. I really don’t like thinking about it tho, it depresses me.</p>
+                <p class="italic-voice">sounds to me like you’re just denying it. you’re afraid to face the truth.
+                    and the truth is that you’re so fat and it’s getting out of hand.</p>
+                <p>I know. I used to only be fat around the hips. but it’s worse now. I have it all over: my back has
+                    rolls, my cellulite is getting out of hand. I have these rolls in my upper stomach that are so
+                    uncomfortable, I cant sit without them showing.</p>
+                <p class="italic-voice">do you exercise?</p>
+                <p>no. I honestly hat exercising. I kid myself that I like pilates, but I haven’t been to a class in
+                    months. I have been busy with school tho. and it is so <span class="custom-link"
+                        data-article="money" onclick="window.location.href='money.html'">expensive</span> as well...</p>
+                <p class="italic-voice">that’s an excuse. a lot of people are busy and they exercise just fine.</p>
+                <p>I know. my <span class="custom-link" data-article="mom"
+                        onclick="window.location.href='teacher.html'">mom</span> is all about sports, she does it
+                    without even thinking about it. I don’t know why this trait hasn’t been passed down to me. </p>
+                <p>I used to do these youtube workouts in high school and in the army, where there’s this lady who tells
+                    you what to do and how to work out, and she’s all smily and doesn't need to take a break ever. I
+                    could never keep up with her, and I could never keep it up for more than a week. it’s exhausting.
+                </p>
+                <p class="italic-voice">you always have an exuse. in the meantime, your ass is getting bigger.</p>
+                <p>I know. my mom is all about sports, she does it without even thinking about it. I don’t know why this
+                    trait hasn’t been passed down to me. </p>
+                <p>I used to do these youtube workouts in high school and in the army, where there’s this lady who tells
+                    you what to do and how to work out, and she’s all smily and doesn't need to take a break ever. I
+                    could never keep up with her, and I could never keep it up for more than a week. it’s exhausting.
+                </p>
+                <p class="italic-voice">you need to get your shit together.
+                    this isn’t normal.<br>and it’s ruining your life.</p>
+                <p>it does.</p>
+                <p>I feel so ugly all the time. </p>
+                <p>when I sit I have to kind of hug my belly so the rolls won’t show. I don’t wear mini skirts or shorts
+                    in public, I feel like it’s inappropriate for my kind of body. </p>
+                <p class="italic-voice">it’s time for a change.</p>
+                <p>you’re right. </p>
+                <p>tomorrow I’ll enroll into a pilates class. </p>
+                <p>I’ll go to the supermarket and get a nice carrot or lattice or something. I’ll drink a smoothie for
+                    breakfast.</p>
+                <p>and I’ll stop feeling sorry for myself. </p>
+            </div>
+        </div>
+
+        <!-- Article Closer -->
+        <div class="article-closer">
+            <p>yeah...</p>
+            <p>tomorrow.</p>
+            <p>10 min of sleep wasted</p>
+        </div>
+
+        <div class="footer-section">
+            <!-- Footer Label -->
+            <div class="footer-label">you may also like:</div>
+
+            <!-- Footer Links (Grid Columns) -->
+            <a href="tax.html" style="text-decoration: none; color: inherit; display: block;"
+                class="footer-item item-1">
+                <div class="footer-image-container">
+                    <img src="דימויים/footer_taxes.png" class="footer-image" alt="Footer Taxes">
+                </div>
+                what about you tax coordination? <br>
+                <span class="spiral-time">13 min spiral >></span>
+            </a>
+            <div class="footer-item item-2">
+                <div class="footer-image-container">
+                    <img src="דימויים/footer_grandpa.png" class="footer-image" alt="Footer Grandpa">
+                </div>
+                you’re grandpa died and you didn’t even cry at the funeral <br>
+                <span class="spiral-time">20 min spiral >></span>
+            </div>
+            <a href="shoes.html" style="text-decoration: none; color: inherit; display: block;"
+                class="footer-item item-3">
+                <div class="footer-image-container">
+                    <img src="דימויים/footer shoes.png" class="footer-image" alt="Footer Shoes">
+                </div>
+                you have way too many shoes <br>
+                <span class="spiral-time">7 min spiral >></span>
+            </a>
+            <a href="money.html" style="text-decoration: none; color: inherit; display: block;"
+                class="footer-item item-4">
+                <div class="footer-image-container">
+                    <img src="דימויים/footer_money.png" class="footer-image" alt="Footer Money">
+                </div>
+                you are bleeding out money by the minute <br>
+                <span class="spiral-time">20 min spiral >></span>
+            </a>
+
+        </div>
+        <!-- Dynamic Hover Article Preview (Moved out of footer for absolute positioning) -->
+        <div id="hover-article-preview" style="display: none;">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <!-- Filter for Footer Image 1 -->
+        <filter id="svgThreshold-footer-1">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-footer-1" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-footer-1" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-footer-1" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-footer-1" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Footer Image 2 -->
+        <filter id="svgThreshold-footer-2">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-footer-2" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-footer-2" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-footer-2" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-footer-2" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Footer Image 3 -->
+        <filter id="svgThreshold-footer-3">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-footer-3" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-footer-3" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-footer-3" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-footer-3" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Footer Image 4 -->
+        <filter id="svgThreshold-footer-4">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-footer-4" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-footer-4" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-footer-4" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-footer-4" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for "GOOD" -->
+        <filter id="svgThreshold-good">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-good" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for "NIGHT" -->
+        <filter id="svgThreshold-night">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-night" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Rest of text -->
+        <filter id="svgThreshold-rest">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-rest" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Article Hover -->
+        <filter id="svgThreshold-article">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-article" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Popup -->
+        <filter id="svgThreshold-popup">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-popup" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Popup Buttons -->
+        <filter id="svgThreshold-popup-btn">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Mom Image -->
+        <filter id="svgThreshold-mom-image">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-mom-image" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-mom-image" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-mom-image" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-mom-image" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Side Images Index 2 -->
+        <filter id="svgThreshold-side-index-2">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-side-index-2" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-side-index-2" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-side-index-2" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-side-index-2" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Generic Side Images Filter (For Sport Videos) -->
+        <filter id="svgThreshold-side-images">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-side-images" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-side-images" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-side-images" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-side-images" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Side Images Index 3 -->
+        <filter id="svgThreshold-side-index-3">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-side-index-3" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-side-index-3" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-side-index-3" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-side-index-3" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Side Images Index 4 -->
+        <filter id="svgThreshold-side-index-4">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-side-index-4" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-side-index-4" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-side-index-4" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-side-index-4" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <filter id="svgThreshold-components">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-components" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+
+    </svg>
+    <div id="inactivity-popup" class="popup-container" style="display: none;">
+        <div class="popup-text">
+            <span class="popup-title-span">REMEMBER THAT</span><br>
+            <div class="popup-row-2">
+                <span class="popup-title-span">ONE TIME?</span>
+                <span class="popup-btn">YES</span>
+                <span class="popup-btn">NO</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=hover-grandad"></script>
+    <div class="index-overlay"></div>
+    <div class="index-overlay-lighten"></div>
+</body>
+
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COUNT</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+    <div class="grid-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1 class="headline justify-block"><span>GOOD</span> <span>NIGHT</span></h1>
+            <!-- SVG for "I'm tired" to support rounded stroke -->
+            <a href="count.html" style="text-decoration: none; color: inherit;">
+                <svg class="floating-component" width="200" height="40" style="overflow: visible;">
+                    <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">I'm tired</text>
+                    <!-- Underline: "I'm tired" ~ 95px. Center 100. Start ~52, end ~148 -->
+                    <line x1="52" x2="148" y1="38" y2="38" class="hover-underline" />
+                </svg>
+            </a>
+        </div>
+
+        <!-- Components Row -->
+        <div class="small-text-row">
+            <div class="col-1">
+                <svg width="300" height="40" style="overflow: visible;">
+                    <text id="time-wasted-text" x="0" y="50%" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">time wasted :
+                        00:00:00</text>
+                    <!-- No underline for this one -->
+                </svg>
+            </div>
+            <div class="col-2">
+                <svg width="200" height="40" style="overflow: visible;">
+                    <text x="0" y="50%" dominant-baseline="middle" class="svg-text inkbleed-component">thoughts
+                        [+]</text>
+                    <!-- "thoughts [+]" ~ 125px -->
+                    <line x1="0" x2="125" y1="38" y2="38" class="hover-underline" />
+                </svg>
+            </div>
+            <div class="col-3" id="chatter-container">
+                <svg width="200" height="40" style="overflow: visible; cursor: pointer;">
+                    <text id="chatter-text" x="0" y="50%" dominant-baseline="middle"
+                        class="svg-text inkbleed-component">chatter [+]</text>
+                    <!-- "chatter [+]" ~ 110px -->
+                    <line x1="0" x2="110" y1="38" y2="38" class="hover-underline" />
+                </svg>
+                <div class="chatter-content">
+                    <p>A Chatter, or an intrusive thought, is an unwelcome, involuntary thought, image, or unpleasant
+                        idea that may become an obsession, is upsetting or distressing, and can feel difficult to manage
+                        or eliminate.</p>
+                    <p>Many people experience the type of negative and uncomfortable thoughts , but most can easily
+                        dismiss them.</p>
+                    <p>Virtually every subject says they had these thoughts from time to time, including thoughts of
+                        sexual violence, punishment, painful sexual practices, blasphemous or obscene images, thoughts
+                        of harming someone close , violence against animals or towards children, and impulsive or
+                        abusive outbursts or utterances. Such thoughts are universal among humans, and have "always been
+                        a part of the human condition."</p>
+                    <p>I myself, haven’t found a way to control them when I go to sleep.</p>
+                </div>
+            </div>
+            <div class="col-4 text-right">
+                <a href="#" class="next-link" style="text-decoration: none; color: inherit; cursor: pointer;">
+                    <svg width="100" height="40" style="overflow: visible;">
+                        <text x="0" y="50%" dominant-baseline="middle" class="svg-text inkbleed-component">next ></text>
+                        <!-- "next >" ~ 65px -->
+                        <line x1="0" x2="65" y1="38" y2="38" class="hover-underline" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Section (Headlines) -->
+        <div class="main-content-section">
+            <h1 class="headline" style="text-align: center;">COUNT</h1>
+        </div>
+
+        <!-- Article Content -->
+        <!-- Goat Images Section -->
+        <!-- Goat Images Section -->
+        <div id="goat-container-2" class="goat-grid-col col-2-goats"></div>
+        <div id="goat-container-3" class="goat-grid-col col-3-goats"></div>
+
+
+
+        <div class="footer-section">
+            <!-- Footer Label -->
+            <div class="footer-label">you may also like:</div>
+
+            <!-- Footer Links (Grid Columns) -->
+            <div class="footer-item item-1 goat-footer-item">
+                <img src="דימויים/count.jpeg" class="goat-img" alt="goat">
+            </div>
+            <div class="footer-item item-2 goat-footer-item">
+                <img src="דימויים/count.jpeg" class="goat-img" alt="goat">
+            </div>
+            <div class="footer-item item-3 goat-footer-item">
+                <img src="דימויים/count.jpeg" class="goat-img" alt="goat">
+            </div>
+            <div class="footer-item item-4 goat-footer-item">
+                <img src="דימויים/count.jpeg" class="goat-img" alt="goat">
+            </div>
+
+        </div>
+        <!-- Dynamic Hover Article Preview (Moved out of footer for absolute positioning) -->
+        <div id="hover-article-preview" style="display: none;">
+            <!-- Content injected via JS -->
+        </div>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <!-- Filter for "GOOD" -->
+        <filter id="svgThreshold-good">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-good" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-good" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for "NIGHT" -->
+        <filter id="svgThreshold-night">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-night" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-night" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Rest of text -->
+        <filter id="svgThreshold-rest">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-rest" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-rest" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Article Hover -->
+        <filter id="svgThreshold-article">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-article" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-article" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Popup -->
+        <filter id="svgThreshold-popup">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-popup" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-popup" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Popup Buttons -->
+        <filter id="svgThreshold-popup-btn">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-popup-btn" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Components (Time, Thoughts, Tired, Chatter, Next) -->
+        <filter id="svgThreshold-components">
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-components" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-components" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+        <!-- Filter for Count Images (B&W, Threshold 13) -->
+        <filter id="svgThreshold-count">
+            <feColorMatrix type="saturate" values="0" />
+            <feComponentTransfer>
+                <feFuncG class="transfer-func-count" type="discrete" tableValues="0 1" />
+                <feFuncB class="transfer-func-count" type="discrete" tableValues="0 1" />
+                <feFuncA class="transfer-func-count" type="discrete" tableValues="0 1" />
+                <feFuncR class="transfer-func-count" type="discrete" tableValues="0 1" />
+            </feComponentTransfer>
+        </filter>
+    </svg>
+
+    <div id="inactivity-popup" class="popup-container" style="display: none;">
+        <div class="popup-text">
+            <span class="popup-title-span">REMEMBER THAT</span><br>
+            <div class="popup-row-2">
+                <span class="popup-title-span">ONE TIME?</span>
+                <span class="popup-btn">YES</span>
+                <span class="popup-btn">NO</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js?v=hover-grandad"></script>
+    <div class="index-overlay"></div>
+    <div class="index-overlay-lighten"></div>
+</body>
+
+</html>

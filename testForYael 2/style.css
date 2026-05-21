@@ -1,0 +1,309 @@
+@font-face {
+  font-family: 'Gramercy';
+  src: url('ABCGramercyItalicVariable-Trial.ttf') format('truetype');
+}
+
+:root {
+  background-color: #f0f0f0;
+  --font-size: 48px;
+  --blur: 2px;
+  --font-family: 'Helvetica', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+
+/* Controls Panel */
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.textarea-label {
+  flex-direction: column;
+  align-items: flex-start !important;
+}
+
+#text-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+#text-input:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.sliders label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Toggle Switch */
+.toggle-label {
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: #ccc;
+  border-radius: 12px;
+  transition: background 0.3s ease;
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-label input:checked+.toggle-switch {
+  background: #333;
+}
+
+.toggle-label input:checked+.toggle-switch::after {
+  transform: translateX(20px);
+}
+
+/* Text Display Area */
+.text-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+.text-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-column h3 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text-box {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  flex: 1;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* Text Content */
+.text-content {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: 1.2;
+  margin: 0;
+  word-wrap: break-word;
+}
+
+/* Filter Effects */
+.blur {
+  filter: blur(var(--blur));
+}
+
+.blur-and-threshold {
+  filter: blur(var(--blur)) url(#svgThreshold);
+}
+
+/* Gooey Container with Cursor Reveal */
+.gooey-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.gooey-container .text-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+}
+
+.gooey-container .blur-and-threshold {
+  z-index: 1;
+}
+
+/* Cursor Reveal Layer - sharp text shown through circular mask */
+.cursor-reveal {
+  z-index: 2;
+  /* Mask creates a circular "window" that follows the cursor */
+  /* Default position at center, will be updated by JavaScript */
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+  --reveal-radius: 100px;
+
+  /* The mask: a radial gradient that's transparent in the center (showing this layer)
+     and black at the edges (hiding this layer to show blurred layer below) */
+  -webkit-mask-image: radial-gradient(circle var(--reveal-radius) at var(--cursor-x) var(--cursor-y),
+      black 0%,
+      black 80%,
+      transparent 100%);
+  mask-image: radial-gradient(circle var(--reveal-radius) at var(--cursor-x) var(--cursor-y),
+      black 0%,
+      black 80%,
+      transparent 100%);
+
+  /* No blur on this layer - it's the sharp text */
+  filter: none !important;
+
+  /* Hide by default until cursor enters */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gooey-container:hover .cursor-reveal {
+  opacity: 1;
+}
+
+/* Fullscreen Mode */
+body.fullscreen-mode {
+  background: white;
+}
+
+body.fullscreen-mode .controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 100;
+  margin-bottom: 0;
+  opacity: 0.95;
+}
+
+body.fullscreen-mode .text-display {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 40px 40px 40px;
+}
+
+body.fullscreen-mode .text-column {
+  display: none;
+}
+
+body.fullscreen-mode .text-column:last-child {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+body.fullscreen-mode .text-column:last-child h3 {
+  display: none;
+}
+
+body.fullscreen-mode .text-column:last-child .text-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.fullscreen-mode .gooey-container .text-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Image Specific Styles */
+.image-content {
+  width: var(--image-size, 300px);
+  height: auto;
+  transition: width 0.3s ease;
+  display: block;
+}
+
+.image-box-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+/* Update gooey container specific for images */
+.gooey-container .image-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--image-size, 300px);
+  padding: 0;
+  height: auto;
+}
+
+/* Make image threshold effect Black & White */
+.gooey-container img.blur-and-threshold {
+  filter: grayscale(100%) blur(var(--blur)) url(#svgThreshold);
+}

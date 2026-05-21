@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blur & Threshold Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="controls">
+    <label class="textarea-label">
+      Text
+      <textarea id="text-input" rows="4"
+        placeholder="Type your text here...">The quick brown fox jumps over the lazy dog. This is a demo of the gooey text effect!</textarea>
+    </label>
+    <label class="textarea-label">
+      Image
+      <input type="file" id="image-upload" accept="image/*" />
+    </label>
+    <div class="sliders">
+      <label class="toggle-label">
+        <span>Fullscreen Gooey</span>
+        <input type="checkbox" id="fullscreen-toggle" />
+        <span class="toggle-switch"></span>
+      </label>
+      <label>
+        Size
+        <input id="size-slider" type="range" name="size" min="12" max="300" step="1" value="48" />
+        <span id="size-label"></span>
+      </label>
+      <label>
+        Blur
+        <input id="blur-slider" type="range" name="blur" min="0" max="50" step="0.1" value="2" />
+        <span id="blur-label"></span>
+      </label>
+      <label>
+        Threshold
+        <input id="threshold-slider" type="range" name="threshold" min="0" max="100" step="1" value="50" />
+        <span id="threshold-label"></span>
+      </label>
+      <label>
+        Reveal Radius
+        <input id="radius-slider" type="range" name="radius" min="20" max="300" step="10" value="100" />
+        <span id="radius-label"></span>
+      </label>
+      <label>
+        Image Width
+        <input id="image-size-slider" type="range" name="image-size" min="0" max="1500" step="10" value="300" />
+        <span id="image-size-label"></span>
+      </label>
+      <label>
+        Font
+        <div class="radio-group" style="display: flex; gap: 10px;">
+          <label style="font-weight: normal;">
+            <input type="radio" name="font" value="Helvetica" checked> Helvetica
+          </label>
+          <label style="font-weight: normal;">
+            <input type="radio" name="font" value="Gramercy"> Gramercy
+          </label>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div class="text-display">
+    <div class="text-column">
+      <h3>Original</h3>
+      <div class="text-box text-content"></div>
+    </div>
+    <div class="text-column">
+      <h3>Blurred</h3>
+      <div class="text-box text-content blur"></div>
+    </div>
+    <div class="text-column">
+      <h3>Gooey Effect</h3>
+      <div class="text-box gooey-container">
+        <!-- Blurred layer (bottom) -->
+        <div class="text-content blur-and-threshold"></div>
+        <!-- Clear layer (top) - revealed by cursor mask -->
+        <div class="text-content cursor-reveal"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Display Section -->
+  <div class="text-display image-display"
+    style="display: none; border-top: 1px solid #ddd; margin-top: 20px; padding-top: 20px;">
+    <div class="text-column">
+      <h3>Original Image</h3>
+      <div class="text-box image-box-container">
+        <img class="image-content" src="" alt="Original" />
+      </div>
+    </div>
+    <div class="text-column">
+      <h3>Blurred Image</h3>
+      <div class="text-box image-box-container">
+        <img class="image-content blur" src="" alt="Blurred" />
+      </div>
+    </div>
+    <div class="text-column">
+      <h3>Gooey Image</h3>
+      <div class="text-box gooey-container image-box-container">
+        <!-- Blurred layer (bottom) -->
+        <img class="image-content blur-and-threshold" src="" alt="Background" />
+        <!-- Clear layer (top) -->
+        <img class="image-content cursor-reveal" src="" alt="Foreground" />
+      </div>
+    </div>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg">
+    <filter id="svgThreshold">
+      <feComponentTransfer>
+        <feFuncG class="transfer-func" type="discrete" tableValues="0 1 1" />
+        <feFuncB class="transfer-func" type="discrete" tableValues="0 1 1" />
+        <feFuncA class="transfer-func" type="discrete" tableValues="0 1 1" />
+        <feFuncR class="transfer-func" type="discrete" tableValues="0 1 1" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <script src="scipt.js"></script>
+</body>
+
+</html>

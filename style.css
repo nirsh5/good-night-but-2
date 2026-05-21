@@ -1,0 +1,1355 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    --article-bg: #fff;
+}
+
+.panic-page {
+    background-color: black !important;
+}
+
+.sleep-page .grid-container {
+    margin-top: -100px;
+}
+
+/* Ensure all possible containers are transparent/black on panic page */
+.panic-page div:not(.headline):not(.index-overlay):not(.index-overlay-lighten),
+.panic-page header,
+.panic-page section,
+.panic-page footer {
+    background-color: transparent !important;
+}
+
+/* Preserve original panic/sleep headline font and size */
+.panic-page .headline,
+.sleep-page .headline {
+    font-family: 'ABC Gramercy Variable', sans-serif !important;
+    font-size: 10.35vw !important;
+    line-height: 10.4vw !important;
+    text-transform: uppercase !important;
+}
+
+.panic-page .inkbleed-component {
+    color: white !important;
+}
+
+.panic-page .inverted-btn {
+    filter: invert(1) !important;
+}
+
+/* Base fill for SVG text on black background */
+.panic-page .svg-text {
+    fill: white !important;
+    stroke: white !important;
+}
+
+/* Override the specific inkbleed fill if needed, but the invert(1) might already handle it if not white already. 
+   If we set fill: white and then invert(1), it becomes black. 
+   So if we want it WHITE on BLACK:
+   Option A: fill: white, NO invert.
+   Option B: fill: black, invert(1).
+   User said: "The button will be in invert: instead of black, it will be white."
+   This implies the default is black and we invert it to white.
+*/
+
+.panic-page .inverted-btn .svg-text {
+    fill: black !important;
+    stroke: black !important;
+}
+
+/* When inverted, black becomes white. */
+
+.panic-headline {
+    text-align: center !important;
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-rest) invert(1);
+    background-color: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+}
+
+.sleep-page .panic-headline {
+    color: #000 !important;
+    /* Pure black inverts to pure white */
+}
+
+
+.panic-numbers-row {
+    display: flex;
+    justify-content: center;
+    gap: 4vw;
+    margin-top: 5vh;
+    /* Space from BREATH IN */
+}
+
+
+.panic-num {
+    background-color: #fff !important;
+    margin: 0 !important;
+    padding: 1vw !important;
+    /* Smaller padding */
+}
+
+
+
+
+.panic-num[data-num="1"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-1) invert(1);
+}
+
+.panic-num[data-num="2"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-2) invert(1);
+}
+
+.panic-num[data-num="3"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-3) invert(1);
+}
+
+.panic-num[data-num="4"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-4) invert(1);
+}
+
+.panic-num[data-num="5"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-5) invert(1);
+}
+
+.panic-num[data-num="6"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-6) invert(1);
+}
+
+.panic-num[data-num="7"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-7) invert(1);
+}
+
+.panic-num[data-num="8"] {
+    filter: blur(var(--blur, 9px)) url(#svgThreshold-panic-8) invert(1);
+}
+
+.hidden-phase-num {
+
+    display: none !important;
+}
+
+.panic-options-row {
+    display: flex;
+    justify-content: center;
+    gap: 15vw;
+    /* Wide gap between YES and NO */
+    margin-top: 5vh;
+    width: 100%;
+}
+
+.panic-page .panic-btn {
+    cursor: pointer;
+    font-family: 'ABC Gramercy Variable Italic', sans-serif !important;
+    font-size: 120px !important;
+    padding: 30px !important;
+    font-style: italic !important;
+    text-transform: lowercase !important;
+    /* Reuse panic-headline styles but ensure specific filters */
+}
+
+.sleep-page .panic-btn {
+    font-size: 120px !important;
+    margin-top: -60px !important;
+    text-transform: lowercase !important;
+}
+
+.panic-btn[data-btn="yes"] {
+    filter: blur(var(--blur, 3.2px)) url(#svgThreshold-panic-yes) invert(1);
+}
+
+.panic-btn[data-btn="no"] {
+    filter: blur(var(--blur, 2px)) url(#svgThreshold-panic-no) invert(1);
+}
+
+
+
+
+body {
+    background-color: #fff;
+    color: #000;
+    font-family: 'Helvetica', sans-serif;
+    overflow-x: hidden;
+    /* Prevent horizontal scroll if elements slightly overflow */
+}
+
+@font-face {
+    font-family: 'ABC Gramercy Variable';
+    src: url('ABCGramercyVariable-Trial.ttf') format('truetype');
+    font-weight: 100 900;
+    /* Variable font range assumption */
+}
+
+@font-face {
+    font-family: 'ABC Gramercy Variable Italic';
+    src: url('ABCGramercyItalicVariable-Trial.ttf') format('truetype');
+    font-weight: 100 900;
+}
+
+/* Grid System Configuration */
+.grid-container {
+    display: flex;
+    /* 4 columns, full width minus margins, with 30px gap */
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 50px;
+    /* Margin 67 */
+
+    /* Rows start at 333px. Since we can't easily offset the entire grid start 
+       without a top margin, we'll use padding-top on the container. */
+    /* padding-top: 333px; REMOVED per user request */
+
+
+    /* Auto rows can follow the content, but the prompt specified:
+       "3 rows starting at 333px, height 231px, gutter 33px"
+       We can set specific rows if strictly required, but for text content 
+       usually we let the text define height. 
+       However, given the precise specs, let's try to enforce line-heights 
+       to match the visual rhythm or grid. 
+    */
+    /* 50% reduction of original 33px */
+    row-gap: 13px;
+
+    /* For absolute positioning debugging if needed */
+    position: relative;
+
+    /* Ensure container covers all absolute children. Footer items start at 3950px + approx 160px (4 lines) + 15px buffer -> ~4125px */
+    /* min-height: 4125px; REMOVED static height constraint */
+    min-height: 100vh;
+    /* CRITICAL: Prevent rows from stretching to fill the huge height */
+    align-content: start;
+
+    /* Ensure content is above the background popup (z-index 0) */
+    z-index: 2;
+    position: relative;
+    /* Already relative, reinforcing for stacking context */
+}
+
+/* Typography */
+
+.headline {
+    font-family: 'ABC Gramercy Variable', sans-serif !important;
+    font-weight: 400;
+    font-size: 10vw !important;
+    line-height:10vw !important;
+    text-transform: uppercase !important;
+
+    /* Spanning all columns for now as seen in screenshot */
+    grid-column: 1 / -1;
+
+    /* Tweak character spacing if needed to match image */
+    letter-spacing: -0.02em;
+
+    /* Text alignment */
+    text-align: center;
+    /* Screenshot looks centered or full width justified? 
+                           Actually screenshot looks left aligned but huge. 
+                           Let's start default, usually left. */
+    text-align: left;
+
+    /* Fix for huge fonts causing layout shifts */
+    white-space: nowrap;
+
+    /* Ink bleed using SVG filter controlled by JS */
+    /* background-color needed so blur mixes with white */
+    background-color: #fff;
+    /* Default filter for generic headlines if any */
+    filter: blur(7.1px) url(#svgThreshold-rest);
+
+    padding-bottom: 0;
+}
+
+.main-content-section .headline:last-child {
+    padding-bottom: 150px;
+    /* Extra space to prevent inkbleed clipping on last line */
+}
+
+/* Specific Targeting for Staggered Animation */
+
+/* "GOOD" */
+.headline.justify-block span:nth-child(1) {
+    /* Initial state set by JS, but linking to specific filter here */
+    filter: blur(9px) url(#svgThreshold-good);
+}
+
+/* "NIGHT" */
+.headline.justify-block span:nth-child(2) {
+    filter: blur(9px) url(#svgThreshold-night);
+}
+
+/* "Rest" (Main content headlines) */
+.main-content-section .headline {
+    background-color: #fff;
+    filter: blur(15px) url(#svgThreshold-rest);
+}
+
+.inkbleed-word {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.justify-block {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    background-color: #fff;
+}
+
+.header-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    /* Critical: Ensure container spans all 4 known columns */
+    position: relative;
+    /* To allow absolute positioning of "I'm tired" inside if needed, 
+       or just to contain the header */
+}
+
+.floating-component {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Centered in the header section gap */
+}
+
+.main-content-section {
+    /* margin-top: 250px; REMOVED per user request */
+    grid-column: 1 / -1;
+}
+
+.small-text-row {
+    /* grid-column: 1 / -1; */
+    width: 100%;
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    /* Changing relative to stick via extra rule or directly? 
+       Using sticky here is cleaner. */
+    position: sticky;
+    top: 20px;
+    /* Slight offset from very top edge for breathing room? Or 0? User said "stop at top edge". Let's try 15px to align with grid padding visuals or 0. Defaulting to 10px for aesthetics, or 0 if strictly "top". Let's do 20px based on visual rhythm or 0. */
+    top: 0;
+    z-index: 50;
+    /* Ensure above scrolling text */
+
+    /* Break out of the container padding (67px) to use absolute viewport coordinates */
+    /* margin-left: -67px;
+    margin-right: -67px; */
+    height: 30px;
+}
+/* 
+.col-1,
+.col-2,
+.col-3,
+.col-4 {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.col-1 {
+    left: 24px;
+}
+
+.col-2 {
+    left: 520px;
+}
+
+.col-3 {
+    left: 1430px;
+}
+
+.col-4 {
+    left: 1829px;
+} */
+
+/* next > */
+
+.text-right {
+    /* No longer needed for positioning, handled by absolute left */
+    text-align: inherit;
+    display: inline-block;
+}
+
+
+/* SVG Text Styling */
+.svg-text {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    fill: black;
+
+    /* To simulate a 0.75px "Outside" stroke:
+       We set the stroke width to 1.5px. 
+       0.75px goes inside, 0.75px goes outside.
+       Then we paint the stroke FIRST (underneath the fill).
+       The fill covers the inside half.
+       Result: A visible 0.75px outside stroke. */
+    stroke: black;
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    /* Rounded corners */
+    paint-order: stroke;
+    /* Paint stroke behind fill */
+}
+
+/* Inkbleed Component Styling */
+.inkbleed-component {
+    filter: blur(0.2px) url(#svgThreshold-components);
+}
+
+.hover-underline {
+    stroke: black;
+    /* Thickness: 3px as requested. */
+    stroke-width: 3px;
+    stroke-linecap: round;
+    opacity: 0;
+    /* Transition removed for instant effect */
+}
+
+/* Hover triggers */
+.header-section:hover .floating-component .hover-underline,
+.floating-component:hover .hover-underline,
+.col-2:hover .hover-underline,
+.col-3:hover .hover-underline,
+.col-4:hover .hover-underline {
+    opacity: 1;
+}
+
+/* Fix SVG vertical alignment shift */
+svg {
+    display: block;
+    /* Removes inline baseline spacing issues */
+    overflow: visible;
+}
+
+/* Cleanup old text class if not used or keep for fallback */
+.small-text {
+    display: none;
+}
+
+/* Utility to visualize grid for debugging (optional) */
+.grid-debug {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 30px;
+    padding: 0 67px;
+    opacity: 0.1;
+    z-index: 9999;
+}
+
+.chatter-content {
+    display: none;
+    /* Hidden by default */
+    position: absolute;
+    top: 84px;
+    left: 0;
+    width: 349px;
+    /* Reverting to original request 349px to leave gap before 1829px */
+    /* Ends at 1779px, leaving 50px buffer before "next >" */
+    height: 500px;
+    font-family: 'ABC Gramercy Variable', sans-serif;
+    font-size: 20px;
+    line-height: 25px;
+    /* Increased by 2px to 24px */
+    /* Restoring 22px as 10px causes overlap */
+    /* 22 points approx */
+    letter-spacing: -0.05em;
+    /* letter spacing -5% */
+    background: transparent;
+    /* Assuming transparent based on design, or white? default transparent */
+    color: black;
+    z-index: 100;
+    white-space: normal;
+    /* Override parent's nowrap to allow text wrapping */
+}
+
+.chatter-content.is-open {
+    display: block;
+}
+
+.chatter-content p {
+    margin-bottom: 0;
+    /* Removing spacing between paragraphs */
+    text-indent: 30px;
+    /* Tab indentation for new sections */
+}
+
+.chatter-content p:last-child {
+    font-family: 'ABC Gramercy Variable Italic', sans-serif;
+    font-style: italic;
+    /* Explicitly set italic style */
+}
+
+.grid-col-debug {
+    background: red;
+    height: 100vh;
+    opacity: 0.1;
+    z-index: 9999;
+}
+
+.article-section {
+    position: relative;
+    /* top: 1075px; REMOVED for flow */
+    
+    /* Gap after header */
+    /* grid-column: 2 / 4; */
+    width: 50%;
+    /* min-width: 480px; */
+    margin: 0 auto;
+    margin-top: 150px;
+    /* Matches original absolute left */
+    /* Ensure it takes space in grid flow */
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 400;
+    /* Regular */
+    font-size: 35px;
+    line-height: 44px;
+    letter-spacing: -0.03em;
+    /* Tightened tracking per request */
+    /* letter spacing -4% */
+    color: black;
+
+    /* Text stroke simulation matches SVG components */
+    -webkit-text-stroke: 2px black;
+    /* 3px stroke to match components */
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    /* Doesn't affect HTML usually, but keeping for completeness if browser supports */
+}
+
+.article-section p {
+    margin-bottom: 0;
+    /* Removing spacing between paragraphs per request */
+}
+
+.italic-voice {
+    font-family: 'ABC Gramercy Variable Italic', sans-serif !important;
+    font-weight: 100 !important;
+    /* Force fine thin */
+    font-style: italic !important;
+    font-size: 37px;
+    /* Size, line-height, letter-spacing inherited from parent .article-section */
+    /* Ensure the stroke is lighter or removed if it makes it too bold? 
+       User said keep other properties same. 
+       But a 2px stroke on a thin font might look bad. 
+       I'll keep inheritance for now as requested. */
+    /* Shift entire block 40px left (starts earlier, ends at same right edge) */
+    margin-left: -40px;
+    width: auto;
+
+    /* Explicitly applying stroke as requested */
+    -webkit-text-stroke: 2.5px black;
+    paint-order: stroke fill;
+}
+
+.custom-link {
+    font-family: 'Helvetica', sans-serif;
+    /* Reset to Helvetica even if inside Gramercy */
+    font-weight: 400;
+    /* Regular weight */
+    font-style: normal;
+    cursor: pointer;
+
+    /* Underline styling to match SVG stroke request */
+    /* Underline styling to match SVG stroke request - ALWAYS VISIBLE */
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-decoration-color: black;
+    /* Always visible */
+    text-underline-offset: 4px;
+    /* Slight offset for better visuals */
+}
+
+.article-closer {
+    position: relative;
+    /* top: 3371px; REMOVED */
+    margin-top: 100px;
+    /* Gap between article and closer */
+    margin-left: 427px;
+    /* Matches original absolute left */
+    grid-column: 1 / -1;
+    width: 1100px;
+    /* Safe width, can be adjusted */
+
+    /* Typography matches .italic-voice */
+    font-family: 'ABC Gramercy Variable Italic', sans-serif !important;
+    font-weight: 100 !important;
+    font-style: italic !important;
+    font-size: 35px;
+    line-height: 44px;
+    letter-spacing: -0.03em;
+    color: black;
+
+    /* Text stroke */
+    -webkit-text-stroke: 3px black;
+    paint-order: stroke fill;
+
+    /* No paragraph spacing */
+    margin-bottom: 0;
+
+    /* Initial state for inactivity animation */
+    filter: blur(0px) url(#svgThreshold-components);
+}
+
+.article-closer p {
+    margin-bottom: 0;
+}
+
+.article-closer p:last-child {
+    font-family: 'ABC Gramercy Variable', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+    letter-spacing: -0.05em;
+
+    /* Remove stroke for this small text */
+    -webkit-text-stroke: 0;
+    color: black;
+}
+
+/* Sheep Video Section */
+
+
+/* Footer Section Wrapper */
+.footer-section {
+    grid-column: 1 / -1;
+    margin-top: 350px;
+    /* Restored to original spacing */
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 30px;
+    /* Align with main grid columns */
+    padding-bottom: 10px;
+    /* Added padding for scroll comfort */
+}
+
+.footer-label {
+    grid-column: 1 / -1;
+    margin-bottom: 0px;
+    /* Removed gutter per request */
+    margin-left: 24px;
+    /* Matches original absolute left adjustment relative to column start? */
+    /* Original left 24px was absolute. Grid padding is 67px. 24px is to the left of padding? 
+       Wait, grid container padding 67px. Absolute left 24px means 24px from viewport edge.
+       So margin-left: -43px if relative to container? 
+       Let's stick to simple relative for now or align to Col 1 */
+    /* Let's align to Col 1 for simpler grid logic */
+    margin-left: 0;
+
+    position: relative;
+    /* top: 3900px; REMOVED */
+    top: auto;
+    left: auto;
+
+    font-family: 'Helvetica', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: black;
+
+    /* Stroke simulation to match SVGs */
+    -webkit-text-stroke: 3px black;
+    paint-order: stroke fill;
+
+    white-space: nowrap;
+
+    /* Initial state for inactivity animation */
+    filter: blur(0px) url(#svgThreshold-components);
+}
+
+.footer-item {
+    position: relative;
+    top: auto;
+    width: 100%;
+    /* Fill the grid column */
+    /* width: 422px; Removed fixed width to respect grid */
+
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 500;
+    /* Medium */
+    font-size: 33px;
+    line-height: 40px;
+    letter-spacing: -0.05em;
+    /* -10% */
+    color: black;
+
+    /* Ensure content wraps and stays within strict width */
+    white-space: normal;
+    overflow-wrap: break-word;
+    /* Prevent overflow */
+    box-sizing: border-box;
+
+    /* Inkbleed Effect: Blur 0.6, Threshold 10 (reusing components filter) */
+    filter: blur(0.6px) url(#svgThreshold-components);
+}
+
+/* Grid Placement for Footer Items */
+.footer-image-container {
+    height: 19vw;
+    /* Reduced from 28vw to match scaled Grandpa height (~18.5vw) */
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.footer-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 0;
+    /* Margin moved to container */
+    /* Initial Inkbleed State: Blur 0.8, Threshold 0 (will be overwritten by JS animation) */
+    filter: blur(0.8px);
+    /* URL added by JS or we can add default here but JS overrides anyway */
+}
+
+.footer-item.item-1 {
+    grid-column: 1;
+    left: auto;
+    /* Remove absolute lefts */
+}
+
+/* Specific Resize for Taxes and Grandpa Images */
+.footer-item.item-1 .footer-image,
+.footer-item.item-2 .footer-image {
+    width: 70%;
+}
+
+/* Lift Taxes and Money Images */
+.footer-item.item-1 .footer-image,
+.footer-item.item-4 .footer-image {
+    margin-bottom: 20px;
+}
+
+.footer-item.item-2 {
+    grid-column: 2;
+    left: auto;
+}
+
+.footer-item.item-3 {
+    grid-column: 3;
+    left: auto;
+}
+
+.footer-item.item-4 {
+    grid-column: 4;
+    left: auto;
+}
+
+/* Specific styling for the hover popup */
+#hover-article-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5000;
+    pointer-events: none;
+    /* Prevent interfering with hover state */
+
+    /* width handled by JS */
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    /* Mix blend mode to ensure visibility if needed, or simple stacking */
+
+    /* Text stroke */
+}
+
+#hover-article-preview .popup-main-text {
+    text-decoration: underline;
+    position: absolute;
+    width: 300px;
+    text-decoration-thickness: 3px;
+    text-decoration-color: black;
+    text-underline-offset: 4px;
+    right: 50px;
+    color: black;
+}
+
+.spiral-time {
+    display: block;
+    /* Ensure it sits on its own line if needed, though <br> is present */
+    font-family: 'ABC Gramercy Variable', sans-serif;
+    font-weight: 400;
+    /* Regular */
+    margin-left: 50px;
+    font-size: 20px;
+    letter-spacing: -0.05em;
+    /* -5% */
+
+    /* Inherit line-height or set specific? 
+       User didn't specify, but often smaller text has tighter LH.
+       Defaulting to inherit or auto for now unless requested. */
+}
+
+/* --- Scroll Text Reveal Animation --- */
+
+/* The wrapper for each line created by JS */
+.reveal-line {
+    display: block;
+    overflow: hidden;
+    /* Ensures the slide-up comes from "nowhere" */
+    margin-bottom: 0px;
+    /* Preserve flow */
+}
+
+/* The inner content that actually animates */
+.reveal-line .line-content {
+    display: block;
+    /* Ensure block behavior strictly within line */
+    transform: translateY(100%);
+    /* Start pushed down */
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
+    will-change: transform, opacity;
+}
+
+/* Trigger class added by JS IntersectionObserver */
+.reveal-line.is-visible .line-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Optional: Stagger delay could be added via JS if multiple lines appear at once, 
+   but natural scroll entry often provides enough stagger. */
+
+/* --- Inactivity Popup --- */
+.popup-container {
+    /* Positioning */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 200001;
+    /* Behind content */
+    pointer-events: none;
+
+    /* Transparent background */
+    background-color: transparent;
+
+    /* Center content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Hide initially */
+    display: none;
+}
+
+/* The specific z-index for kind-page popup is removed because we are 
+   now handling the wash by raising the overlay z-index instead. */
+
+/* When active, we need flex. But JS toggles 'display: block' usually. 
+   We will handle display in JS or ensure JS sets flex.
+   Actually easier: set display: flex in CSS, but toggle visibility or opacity, or just let JS set display:flex.
+   For simplicity with existing JS that uses display='block', I'll update styles to work with block too, 
+   or just update JS to use flex?
+   Let's keep JS simple (display: none/flex).
+*/
+
+.popup-text {
+    font-family: 'ABC Gramercy Variable', sans-serif !important;
+    font-weight: 400;
+    font-size: 205px;
+    line-height: 230px;
+    text-transform: uppercase;
+
+    letter-spacing: -0.02em;
+    text-align: left;
+    /* Keep left alignment */
+
+    white-space: nowrap;
+
+    color: black;
+    /* Filter removed from here, applied to children */
+}
+
+/* Apply filter to title parts */
+.popup-title-span {
+    filter: blur(6.1px) url(#svgThreshold-popup);
+}
+
+.popup-row-2 {
+    display: flex;
+    align-items: baseline;
+    gap: 40px;
+}
+
+.btn-group {
+    display: flex;
+    position: relative;
+    gap: 40px;
+    align-items: baseline;
+    margin-left: -20px;
+}
+
+.snooze-btn {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    margin-bottom: 5px;
+}
+
+.popup-btn {
+    font-family: 'Helvetica', sans-serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 88px;
+    /* No line-height specified, using default or inheriting */
+    line-height: 1;
+    /* Match visual baseline */
+
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+    /* Adjustment for look */
+
+    cursor: pointer;
+    pointer-events: auto;
+    /* Even if pointer-events: none on parent, we might want to enable interaction later, 
+                        but effectively they are background for now. */
+
+    /* Separate filter for buttons */
+    filter: blur(7.6px) url(#svgThreshold-popup-btn);
+}
+
+.snooze-btn {
+    text-decoration: none !important;
+    cursor: default !important;
+    pointer-events: none !important;
+}
+
+/* Goat Images Section */
+.goat-grid-col {
+    margin-top: 150px;
+    /* Matches .article-section margin-top */
+    display: flex;
+    flex-direction: column;
+    /* Stack rows vertically */
+}
+
+.goat-row {
+    display: flex;
+    /* Images side-by-side in each row */
+    width: 100%;
+}
+
+.col-2-goats {
+    grid-column: 2;
+}
+
+.col-3-goats {
+    grid-column: 3;
+}
+
+.goat-img {
+    width: 50%;
+    height: auto;
+    height: auto;
+    display: block;
+    filter: blur(0px) url(#svgThreshold-count);
+}
+
+/* Specific closer for count.html */
+.count-closer,
+.count-closer p,
+.count-closer p:last-child {
+    font-family: 'Helvetica Neue', 'Helvetica', sans-serif !important;
+    font-size: 88px !important;
+    font-style: italic !important;
+    font-weight: 500 !important;
+    /* Medium */
+
+    text-decoration: underline !important;
+    text-decoration-thickness: 10px !important;
+    text-underline-offset: 8px !important;
+
+    text-align: center !important;
+
+    /* Reset margins and width */
+    margin: 0 !important;
+    width: 100% !important;
+
+    /* Text stroke */
+    -webkit-text-stroke: 3px black !important;
+    paint-order: stroke fill !important;
+
+    /* Ensure display block to take full width for centering */
+    display: block !important;
+    line-height: 1.2 !important;
+    color: black !important;
+}
+
+/* Disable filter for goat footer items and center them */
+.goat-footer-item {
+    filter: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.headline span,
+.main-content-section .headline {
+    padding: 10px 30px;
+}
+
+/* Mom Image Section */
+.mom-image-section {
+    grid-column: 1 / -1;
+    padding: 100px 0;
+    width: 100%;
+}
+
+.mom-image-section img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: blur(0.1px) url(#svgThreshold-mom-image);
+}
+
+
+
+.mom-image-section.index-main-image-section {
+    padding: 20px 0;
+    /* Reduced padding from 100px */
+}
+
+
+
+.mom-image-section.index-main-image-section img {
+    transform: scaleX(-1);
+    /* Flip horizontally */
+}
+
+/* Side Images for Mom Article */
+.side-image {
+    position: absolute;
+    width: auto;
+    /* Original size */
+    max-width: none;
+    /* Ensure no constraint if original size is desired */
+    z-index: 0;
+    /* Behind text if overlap, or beside it */
+    filter: blur(0.3px) url(#svgThreshold-side-images);
+}
+
+.soldier-video {
+    position: fixed;
+    width: 12vw;
+    /* Approx half a column width (relative to viewport since fixed) */
+    height: auto;
+    z-index: 1000;
+    /* Floating layer pop-up effect */
+    /* Initial filter state to be handled by JS */
+    filter: blur(1px) url(#svgThreshold-mom-image);
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    /* Remove white background effect */
+    /* Allow interaction with text underneath */
+}
+
+#inkbleed-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    display: none;
+    z-index: 10001;
+    /* Higher than popup */
+    pointer-events: none;
+}
+
+/* --- Index Page Headline Overrides --- */
+/* Index headline design now matches global .headline. Spacing/structure overrides can remain if needed. */
+
+
+
+.side-image-left {
+    /* Align to the LEFT of Column 1 */
+    /* If used directly on image: */
+    left: calc(-50% - 15px);
+    right: auto;
+    margin-right: 0;
+    display: block;
+}
+
+.side-left-group {
+    position: absolute;
+    left: calc(-50% - 15px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 0;
+}
+
+/* Override positioning for images inside the group */
+.side-left-group .side-image {
+    position: static;
+    left: auto;
+    top: auto !important;
+    /* Override inline styles */
+    transform: none;
+}
+
+.side-right-group {
+    position: absolute;
+    left: 100%;
+    margin-left: 30px;
+    /* Align to left edge of Col 4 */
+    top: calc(50% - 20px);
+    /* Shift up 20px */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Open gutter to 20px */
+    z-index: 0;
+}
+
+.side-right-group .side-image {
+    position: static;
+    left: auto;
+    top: auto !important;
+    transform: none;
+    margin: 0;
+    /* Reset margins if any */
+}
+
+.side-image-right {
+    left: 100%;
+    margin-left: 30px;
+    /* Align to the left edge of Col 4 */
+    display: block;
+}
+
+/* Side Sport Column (Fat Page) */
+.side-sport-column {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 0;
+    width: 200px;
+    /* Standardize width for the column */
+}
+
+.side-sport-column.left {
+    left: calc(-50% - 15px);
+    /* Align to Column 1 (Left Aligned) */
+}
+
+.side-sport-column.right {
+    left: calc(150% + 15px - 200px);
+    /* Align to Column 4 (Right Aligned) */
+}
+
+.sport-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Initial filter state for inkbleed */
+    filter: blur(0.3px) url(#svgThreshold-side-images);
+    mix-blend-mode: multiply;
+}
+
+
+/* Shoes Main Image Section */
+.shoes-main-image-section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 30px;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.shoes-col-left {
+    grid-column: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    justify-content: flex-start;
+    /* changed from flex-end to top-align flow */
+    align-items: flex-end;
+    /* Keep original alignment preference (previously justify-content: flex-end was horizontal align) */
+    /* Wait, checking previous interpretation.
+       Previous CSS:
+       .shoes-col-left { justify-content: flex-end; } -> This aligned the SINGLE image to the right side of the 2-column span?
+       Grid column 1 / 3 is the left block.
+       If we want them centered or filling?
+       "User: The images will keep their proportions".
+       If I use `align-items: flex-end` it mimics the previous horizontal alignment in a column flex.
+    */
+    align-items: flex-end;
+}
+
+.shoes-col-right {
+    grid-column: 3 / 5;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    /* Previously justify-content: flex-start */
+}
+
+.main-shoes-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Initial filter state matches Mom Image logic */
+    filter: blur(0.1px) url(#svgThreshold-mom-image);
+}
+
+/* Ensure no flip on shoes unless requested - Index flips mom image, but here we use specific images */
+.shoes-main-image-section img {
+    transform: none;
+}
+
+/* Shoes Page Headline Spacing Override */
+.shoes-headlines .headline:last-child {
+    padding-bottom: 75px;
+    /* 50% of the original 150px */
+}
+
+/* Money Page Closer Override */
+.money-closer {
+    margin-top: 60px !important;
+}
+
+/* Money Image Section */
+.money-image-section {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 30px;
+    /* Matches main grid gap */
+    row-gap: 17px;
+    margin-top: 17px;
+    margin-bottom: 17px;
+    /* Reduced spacing */
+}
+
+/* Continued article section after images */
+.article-continued {
+    margin-top: 0 !important;
+}
+
+.money-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Initial Inkbleed State: Blur 0.8, Threshold 0 (will be overwritten by JS animation) */
+    filter: blur(0.8px);
+}
+
+/* Panic Page Video Overlay */
+.panic-video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 9999;
+    display: none;
+    mix-blend-mode: lighten;
+    pointer-events: none;
+    filter: invert(1);
+}
+
+/* Global Inactivity Video Overlay (15s trigger) */
+.global-video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 10000;
+    display: none;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+
+/* Secondary Footer */
+.secondary-footer {
+    grid-column: 1 / -1;
+    height: 200px;
+    background-color: white;
+    /* Inverted to black */
+    color: black;
+    /* Inverted to white */
+    filter: invert(1);
+
+    display: flex;
+    align-items: center;
+    margin-top: 100px;
+
+    /* Break out of grid padding */
+    width: calc(100% + 134px);
+    /* 100% + 2*67px */
+    margin-left: -67px;
+    padding: 0 67px;
+    box-sizing: border-box;
+}
+
+.secondary-footer .headline {
+    width: 100%;
+    margin: 0;
+    /* Ensure no extra padding disrupts centering */
+    padding: 0;
+    /* Inherit filter from .headline */
+}
+
+/* Index Page Color Overlay */
+.index-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffeca5 !important;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+/* Index Page Color Overlay - Lighten */
+.index-overlay-lighten {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #211f1f !important;
+    mix-blend-mode: lighten;
+    pointer-events: none;
+    z-index: 100000;
+}
+
+/* Scoped Fix for Kind Page Color Wash:
+   Ensure overlays sit above the popup (200001) specifically on this page. */
+.kind-page .index-overlay {
+    z-index: 300000 !important;
+}
+
+.kind-page .index-overlay-lighten {
+    z-index: 300001 !important;
+}
